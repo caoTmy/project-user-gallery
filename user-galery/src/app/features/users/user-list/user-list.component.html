@@ -1,0 +1,8 @@
+<p>Komponente geladen. Users: {{ users.length }}</p>
+<ul>
+  <li *ngFor="let user of users">
+    <strong>{{ user.name }}</strong> ({{ user.username }})<br />
+    {{ user.address.street }}, {{ user.address.suite }}<br />
+    {{ user.address.zipcode }} {{ user.address.city }}
+  </li>
+</ul>
