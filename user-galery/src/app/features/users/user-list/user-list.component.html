@@ -1,14 +1,23 @@
 @if (users$ | async; as users) {
-  <p>Komponente geladen. Users: {{ users.length }}</p>
-  <ul>
+<h1 class="text-2xl text-center font-light tracking-wide text-gray-800 mt-8 mb-6">Customer List</h1>
+
+<div>
+  <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 p-10 gap-4">
     @for (user of users; track user.id) {
-      <li>
-        <strong>{{ user.name }}</strong> ({{ user.username }})<br />
+    <li class="rounded-xl border border-gray-200 p-4 shadow-sm hover:shadow-md transition-shadow">
+      <p class="font-semibold text-gray-900">{{ user.name }}</p>
+      <p class="text-sm text-gray-500">username: {{ user.username }}</p>
+      <p class="mt-2 text-sm text-gray-600">
         {{ user.address.street }}, {{ user.address.suite }}<br />
         {{ user.address.zipcode }} {{ user.address.city }}
-      </li>
+      </p>
+    </li>
     }
   </ul>
+</div>
+
 } @else {
-  <p>Laden...</p>
+<p class="text-gray-400 animate-pulse">Loading...</p>
 }
+
+<app-footer />
