@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
 import { UserService } from '../../../core/services/user.service';
 import { User } from '../../../core/models/user.model';
 
@@ -8,11 +9,11 @@ import { User } from '../../../core/models/user.model';
   standalone: false,
 })
 export class UserListComponent implements OnInit {
-  users: User[] = [];
+  users$!: Observable<User[]>;
 
   constructor(private userService: UserService) {}
 
   ngOnInit(): void {
-    this.userService.getUsers().subscribe((data) => (this.users = data));
+    this.users$ = this.userService.getUsers();
   }
 }

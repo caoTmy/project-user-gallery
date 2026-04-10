@@ -1,8 +1,14 @@
-<p>Komponente geladen. Users: {{ users.length }}</p>
-<ul>
-  <li *ngFor="let user of users">
-    <strong>{{ user.name }}</strong> ({{ user.username }})<br />
-    {{ user.address.street }}, {{ user.address.suite }}<br />
-    {{ user.address.zipcode }} {{ user.address.city }}
-  </li>
-</ul>
+@if (users$ | async; as users) {
+  <p>Komponente geladen. Users: {{ users.length }}</p>
+  <ul>
+    @for (user of users; track user.id) {
+      <li>
+        <strong>{{ user.name }}</strong> ({{ user.username }})<br />
+        {{ user.address.street }}, {{ user.address.suite }}<br />
+        {{ user.address.zipcode }} {{ user.address.city }}
+      </li>
+    }
+  </ul>
+} @else {
+  <p>Laden...</p>
+}
