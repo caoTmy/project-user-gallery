@@ -15,5 +15,9 @@ export class UserListComponent implements OnInit {
 
   ngOnInit(): void {
     this.users$ = this.userService.getUsers();
+
+    // TODO: move later
+    this.userService.getAlbums(1).subscribe(albums => console.log('albums', albums));
+    this.userService.getPhotos(1).subscribe(photos => console.log('photos', photos));
   }
 }
