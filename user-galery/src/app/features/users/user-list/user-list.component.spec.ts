@@ -1,11 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { UserListComponent } from './user-list.component';
 import { FooterComponent } from '../footer/footer.component';
 import { UserService } from '../../../core/services/user.service';
+import { ResourceService } from '../../../core/services/resource.service';
 import { User } from '../../../core/models/user.model';
 
 const MOCK_USERS: User[] = [
@@ -41,8 +44,12 @@ describe('UserListComponent', () => {
 
     await TestBed.configureTestingModule({
       declarations: [UserListComponent, FooterComponent],
-      imports: [CommonModule],
-      providers: [{ provide: UserService, useValue: { getUsers: getUsersSpy } }],
+      imports: [CommonModule, RouterTestingModule],
+      providers: [
+        { provide: UserService, useValue: { getUsers: getUsersSpy } },
+        { provide: ResourceService, useValue: { getAlbumsByUser: vi.fn().mockReturnValue(of([])) } },
+      ],
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(UserListComponent);
