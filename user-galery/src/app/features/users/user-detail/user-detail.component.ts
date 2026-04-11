@@ -1,0 +1,46 @@
+import { Component, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import { UserService } from '../../../core/services/user.service';
+import { ResourceService } from '../../../core/services/resource.service';
+import { User } from '../../../core/models/user.model';
+import { Album, Photo } from '../../../core/models/userResources.model';
+
+@Component({
+  selector: 'app-user-detail',
+  templateUrl: './user-detail.component.html',
+  standalone: false,
+})
+export class UserDetailComponent implements OnInit {
+  user = signal<User | null>(null);
+  album = signal<Album | null>(null);
+  photos = signal<Photo[]>([]);
+  loading = signal(true);
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private userService: UserService,
+    private resourceService: ResourceService
+  ) {}
+
+  ngOnInit(): void {
+    const userId = Number(this.route.snapshot.paramMap.get('userId'));
+    const albumId = Number(this.route.snapshot.paramMap.get('albumId'));
+
+    forkJoin({
+      user: this.userService.getUserById(userId),
+      album: this.resourceService.getAlbumById(albumId),
+      photos: this.resourceService.getPhotosByAlbum(albumId),
+    }).subscribe(({ user, album, photos }) => {
+      this.user.set(user);
+      this.album.set(album);
+      this.photos.set(photos);
+      this.loading.set(false);
+    });
+  }
+
+  goBack(): void {
+    this.router.navigate(['/users']);
+  }
+}

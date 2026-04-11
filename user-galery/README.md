@@ -54,6 +54,11 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Known Limitations
+
+Task 03: 
+- In the user-detail view, photos for individual albums may not load correctly because the external image service used for the thumbnail URLs (e.g. `https://via.placeholder.com/150/92c952`) is not reliably reachable.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

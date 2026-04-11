@@ -42,7 +42,10 @@
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-album>
-        <tr>
+        <tr
+          class="cursor-pointer hover:bg-gray-50"
+          (click)="navigateToAlbum(album.id)"
+        >
           <td>{{ album.id }}</td>
           <td>{{ album.title }}</td>
         </tr>

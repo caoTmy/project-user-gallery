@@ -1,0 +1,35 @@
+<div class="flex flex-col min-h-screen">
+  <div class="flex-1">
+    @if (loading()) {
+      <p class="text-gray-400 animate-pulse p-8">Loading...</p>
+    } @else {
+      <div class="p-8 max-w-5xl mx-auto">
+        <button
+          (click)="goBack()"
+          class="mb-6 text-sm text-blue-600 hover:underline"
+        >
+          ← Back to Customer List
+        </button>
+
+        <h1 class="text-2xl font-semibold text-gray-900 mb-3">{{ user()?.name }} - {{ album()?.title }}</h1>
+        <h2 class="text-base text-gray-500 mb-30">Photo gallery</h2>
+
+        <p-galleria
+          [value]="photos()"
+          [numVisible]="5"
+          [style]="{ 'max-width': '900px' }"
+          [showThumbnails]="true"
+        >
+          <ng-template pTemplate="item" let-photo>
+            
+          </ng-template>
+          <ng-template pTemplate="thumbnail" let-photo>
+            <img [src]="photo.thumbnailUrl" [alt]="photo.title" class="block" />
+          </ng-template>
+        </p-galleria>
+      </div>
+    }
+  </div>
+
+  <app-footer />
+</div>

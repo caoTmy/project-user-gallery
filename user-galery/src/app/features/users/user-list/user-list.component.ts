@@ -1,4 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { UserService } from '../../../core/services/user.service';
 import { ResourceService } from '../../../core/services/resource.service';
@@ -19,7 +20,8 @@ export class UserListComponent implements OnInit {
 
   constructor(
     private userService: UserService,
-    private resourceService: ResourceService
+    private resourceService: ResourceService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -39,5 +41,12 @@ export class UserListComponent implements OnInit {
     this.resourceService.getAlbumsByUser(user.id).subscribe(albums => {
       this.albums.set(albums);
     });
+  }
+
+  navigateToAlbum(albumId: number): void {
+    const user = this.selectedUser();
+    if (user) {
+      this.router.navigate(['/users', user.id, 'albums', albumId]);
+    }
   }
 }

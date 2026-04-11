@@ -13,6 +13,10 @@ export class ResourceService {
     return this.http.get<Album[]>(`${this.apiUrl}/users/${userId}/albums`);
   }
 
+  getAlbumById(albumId: number): Observable<Album> {
+    return this.http.get<Album>(`${this.apiUrl}/albums/${albumId}`);
+  }
+
   getPhotosByAlbum(albumId: number): Observable<Photo[]> {
     return this.http.get<Photo[]>(`${this.apiUrl}/albums/${albumId}/photos`);
   }
