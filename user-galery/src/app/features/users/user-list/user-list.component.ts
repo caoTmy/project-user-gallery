@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { UserService } from '../../../core/services/user.service';
 import { ResourceService } from '../../../core/services/resource.service';
@@ -12,10 +12,10 @@ import { Album } from '../../../core/models/userResources.model';
 })
 export class UserListComponent implements OnInit {
   users$!: Observable<User[]>;
-  albums: Album[] = [];
-  selectedUser: User | null = null;
-  dialogVisible = false;
-  dialogLoading = false;
+  albums = signal<Album[]>([]);
+  selectedUser = signal<User | null>(null);
+  dialogVisible = signal(false);
+  dialogLoading = signal(false);
 
   constructor(
     private userService: UserService,
@@ -27,17 +27,17 @@ export class UserListComponent implements OnInit {
   }
 
   openAlbums(user: User): void {
-    this.selectedUser = user;
-    this.albums = [];
-    this.dialogLoading = true;
-    this.dialogVisible = true;
+    this.selectedUser.set(user);
+    this.albums.set([]);
+    this.dialogLoading.set(true);
+    this.dialogVisible.set(true);
 
     setTimeout(() => {
-      this.dialogLoading = false;
+      this.dialogLoading.set(false);
     }, 350);
 
     this.resourceService.getAlbumsByUser(user.id).subscribe(albums => {
-      this.albums = albums;
+      this.albums.set(albums);
     });
   }
 }

@@ -24,16 +24,17 @@
 }
 
 <p-dialog
-  [(visible)]="dialogVisible"
-  [header]="selectedUser ? 'Albums of ' + selectedUser.name : ''"
+  [visible]="dialogVisible()"
+  (visibleChange)="dialogVisible.set($event)"
+  [header]="selectedUser() ? 'Albums of ' + selectedUser()!.name : ''"
   [modal]="true"
   [style]="{ width: '60rem' }"
   [draggable]="false"
 >
-  @if (dialogLoading) {
+  @if (dialogLoading()) {
     <p class="text-gray-400 animate-pulse">Loading...</p>
   } @else {
-    <p-table [value]="albums" [tableStyle]="{ 'min-width': '50rem' }">
+    <p-table [value]="albums()" [tableStyle]="{ 'min-width': '50rem' }">
       <ng-template pTemplate="header">
         <tr>
           <th>Album ID</th>
