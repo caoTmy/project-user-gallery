@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, computed, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { UserService } from '../../../core/services/user.service';
@@ -12,10 +12,23 @@ import { Album, Photo } from '../../../core/models/userResources.model';
   standalone: false,
 })
 export class UserDetailComponent implements OnInit {
+  private readonly mockImages = [
+    'mock/image-5.jpg',
+    'mock/image-6.jpg',
+    'mock/image-7.jpg',
+  ];
+
   user = signal<User | null>(null);
   album = signal<Album | null>(null);
   photos = signal<Photo[]>([]);
   loading = signal(true);
+
+  photosWithMock = computed(() =>
+    this.photos().map((photo, i) => ({
+      ...photo,
+      mockImageUrl: this.mockImages[i % 3],
+    }))
+  );
 
   constructor(
     private route: ActivatedRoute,
