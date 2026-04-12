@@ -1,10 +1,11 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { UserService } from '../../../core/services/user.service';
 import { ResourceService } from '../../../core/services/resource.service';
 import { User } from '../../../core/models/user.model';
 import { Album } from '../../../core/models/userResources.model';
+import { CreateAlbumComponent } from '../create-album/create-album.component';
 
 @Component({
   selector: 'app-user-list',
@@ -12,11 +13,14 @@ import { Album } from '../../../core/models/userResources.model';
   standalone: false,
 })
 export class UserListComponent implements OnInit {
+  @ViewChild(CreateAlbumComponent) createAlbumCmp?: CreateAlbumComponent;
+
   users$!: Observable<User[]>;
   albums = signal<Album[]>([]);
   selectedUser = signal<User | null>(null);
   dialogVisible = signal(false);
   dialogLoading = signal(false);
+  newAlbumOpen = signal(false);
 
   constructor(
     private userService: UserService,
@@ -39,6 +43,7 @@ export class UserListComponent implements OnInit {
     this.albums.set([]);
     this.dialogLoading.set(true);
     this.dialogVisible.set(true);
+    this.newAlbumOpen.set(false);
 
     setTimeout(() => {
       this.dialogLoading.set(false);
@@ -54,5 +59,10 @@ export class UserListComponent implements OnInit {
     if (user) {
       this.router.navigate(['/users', user.id, 'albums', albumId]);
     }
+  }
+
+  onAlbumCreated(album: Album): void {
+    this.albums.update(list => [...list, album]);
+    this.newAlbumOpen.set(false);
   }
 }

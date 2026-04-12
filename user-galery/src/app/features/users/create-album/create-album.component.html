@@ -1,4 +1,8 @@
-<div class="card flex flex-col items-center">
-  <p-button label="new Album" pStyleClass="@next" toggleClass="hidden" />
-  <input type="text" pInputText class="hidden mt-4" />
-</div>
+<p-button
+  label="new Album"
+  icon="pi pi-plus"
+  [rounded]="true"
+  [raised]="true"
+  styleClass="!bg-black !border-black hover:!bg-zinc-800 hover:!border-zinc-800 !ring-0 !outline-none"
+  (onClick)="toggle()"
+/>

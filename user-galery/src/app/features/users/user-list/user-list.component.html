@@ -31,14 +31,31 @@
   [draggable]="false"
 >
  <ng-template pTemplate="header">
-    <span class="text-2xl text-center font-light tracking-wide text-gray-800">
-      Albums of {{ selectedUser()?.name }}
-    </span>
+    <div class="flex items-center justify-between w-full">
+      <span class="text-2xl font-light tracking-wide text-gray-800">
+        Albums of {{ selectedUser()?.name }}
+      </span>
+      <app-create-album
+        [userId]="selectedUser()!.id"
+        (toggled)="newAlbumOpen.set(!newAlbumOpen())"
+        (albumCreated)="onAlbumCreated($event)"
+      />
+    </div>
   </ng-template>
 
   @if (dialogLoading()) {
     <p class="text-gray-400 animate-pulse">Loading...</p>
   } @else {
+    @if (newAlbumOpen()) {
+      <input
+        #newAlbumInput
+        type="text"
+        pInputText
+        class="w-full mb-4"
+        placeholder="Name your new Album"
+        (keyup.enter)="createAlbumCmp?.submit(newAlbumInput.value)"
+      />
+    }
     <p-table [value]="albums()" [tableStyle]="{ 'min-width': '50rem' }">
       <ng-template pTemplate="header">
         <tr>
