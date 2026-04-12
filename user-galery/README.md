@@ -56,6 +56,18 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 ## Architecture & Workflow — Services
 
+### Services overview
+
+Each service has a single, non-overlapping responsibility — there is no redundancy between them.
+
+| Service | Responsibility | Backing store |
+|---|---|---|
+| `UserService` | **Fetches** user lists and **individual users** from the API. Knows nothing about albums or photos. | JSONPlaceholder HTTP |
+| `ResourceService` | Fetches and creates **album- and photo-related data**. Covers all resource endpoints that are not user-identity calls. | JSONPlaceholder HTTP |
+| `AlbumStorageService` | Buffers albums that were **created in the current session**. Exists solely because JSONPlaceholder discards POST payloads after returning a fake response. | Browser `sessionStorage` |
+
+`AlbumStorageService` has no HTTP calls at all — it is the local write side that the two HTTP services deliberately leave out.
+
 ### Album data flow: server + session storage merge
 
 JSONPlaceholder accepts POST requests but **does not actually persist** them. To keep newly created albums visible within a session, the app uses two complementary services:

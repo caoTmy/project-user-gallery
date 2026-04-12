@@ -9,6 +9,7 @@ import { UserListComponent } from './user-list.component';
 import { FooterComponent } from '../footer/footer.component';
 import { UserService } from '../../../core/services/user.service';
 import { ResourceService } from '../../../core/services/resource.service';
+import { AlbumStorageService } from '../../../core/services/album-storage.service';
 import { User } from '../../../core/models/user.model';
 
 const MOCK_USERS: User[] = [
@@ -47,7 +48,8 @@ describe('UserListComponent', () => {
       imports: [CommonModule, RouterTestingModule],
       providers: [
         { provide: UserService, useValue: { getUsers: getUsersSpy } },
-        { provide: ResourceService, useValue: { getAlbumsByUser: vi.fn().mockReturnValue(of([])) } },
+        { provide: ResourceService, useValue: { getAlbumsByUser: vi.fn().mockReturnValue(of([])), createAlbum: vi.fn().mockReturnValue(of({})) } },
+        { provide: AlbumStorageService, useValue: { getAlbumsForUser: vi.fn().mockReturnValue([]) } },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
