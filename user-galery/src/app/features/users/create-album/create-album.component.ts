@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ResourceService } from '../../../core/services/resource.service';
+import { AlbumStorageService } from '../../../core/services/album-storage.service';
 import { Album } from '../../../core/models/userResources.model';
 
 @Component({
@@ -12,7 +13,10 @@ export class CreateAlbumComponent {
   @Output() toggled = new EventEmitter<void>();
   @Output() albumCreated = new EventEmitter<Album>();
 
-  constructor(private resourceService: ResourceService) {}
+  constructor(
+    private resourceService: ResourceService,
+    private albumStorage: AlbumStorageService
+  ) {}
 
   toggle(): void {
     this.toggled.emit();
@@ -21,14 +25,26 @@ export class CreateAlbumComponent {
   submit(title: string): void {
     if (!title.trim()) return;
 
-    this.resourceService.getAllAlbums().subscribe(albums => {
-      const maxId = Math.max(...albums.map(a => a.id));
-      const newAlbum: Album = { userId: this.userId, id: maxId + 1, title: title.trim() };
+    const storedMax = this.albumStorage.getMaxId();
 
-      this.resourceService.createAlbum({ userId: this.userId, title: title.trim() }).subscribe({
-        next: () => this.albumCreated.emit(newAlbum),
-        error: err => console.error('createAlbum failed:', err),
+    if (storedMax !== null) {
+      this.persist(storedMax + 1, title.trim());
+    } else {
+      this.resourceService.getAllAlbums().subscribe(albums => {
+        const maxId = Math.max(...albums.map(a => a.id));
+        this.persist(maxId + 1, title.trim());
       });
+    }
+  }
+
+  private persist(id: number, title: string): void {
+    const newAlbum: Album = { userId: this.userId, id, title };
+    this.resourceService.createAlbum({ userId: this.userId, title }).subscribe({
+      next: () => {
+        this.albumStorage.addAlbum(newAlbum);
+        this.albumCreated.emit(newAlbum);
+      },
+      error: err => console.error('createAlbum failed:', err),
     });
   }
 }

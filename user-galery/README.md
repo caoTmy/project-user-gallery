@@ -54,6 +54,28 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Architecture & Workflow — Services
+
+### Album data flow: server + session storage merge
+
+JSONPlaceholder accepts POST requests but **does not actually persist** them. To keep newly created albums visible within a session, the app uses two complementary services:
+
+| Service | Source | Return type |
+|---|---|---|
+| `ResourceService.getAlbumsByUser(userId)` | HTTP — JSONPlaceholder API | `Observable<Album[]>` |
+| `AlbumStorageService.getAlbumsForUser(userId)` | Browser `sessionStorage` | `Album[]` (synchronous) |
+
+When a user selects another user, both sources are fetched and merged:
+
+```ts
+this.resourceService.getAlbumsByUser(user.id).subscribe(albums => {
+  const stored = this.albumStorage.getAlbumsForUser(user.id);
+  this.albums.set([...albums, ...stored]);
+});
+```
+
+`AlbumStorageService` acts as a local write-through buffer: `addAlbum()` appends the new album to `sessionStorage` and updates the stored max ID so the next album gets an incremented ID without re-fetching the full list. The merge in `UserListComponent` ensures the UI always reflects both the server state and any albums created in the current session.
+
 ## Known Limitations
 
 Task 03: 

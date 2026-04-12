@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { UserService } from '../../../core/services/user.service';
 import { ResourceService } from '../../../core/services/resource.service';
+import { AlbumStorageService } from '../../../core/services/album-storage.service';
 import { User } from '../../../core/models/user.model';
 import { Album } from '../../../core/models/userResources.model';
 import { CreateAlbumComponent } from '../create-album/create-album.component';
@@ -25,6 +26,7 @@ export class UserListComponent implements OnInit {
   constructor(
     private userService: UserService,
     private resourceService: ResourceService,
+    private albumStorage: AlbumStorageService,
     private router: Router
   ) {}
 
@@ -50,7 +52,8 @@ export class UserListComponent implements OnInit {
     }, 350);
 
     this.resourceService.getAlbumsByUser(user.id).subscribe(albums => {
-      this.albums.set(albums);
+      const stored = this.albumStorage.getAlbumsForUser(user.id);
+      this.albums.set([...albums, ...stored]);
     });
   }
 
