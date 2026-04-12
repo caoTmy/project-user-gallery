@@ -20,4 +20,8 @@ export class ResourceService {
   getPhotosByAlbum(albumId: number): Observable<Photo[]> {
     return this.http.get<Photo[]>(`${this.apiUrl}/albums/${albumId}/photos`);
   }
+
+  createAlbum(album: Omit<Album, 'id'>): Observable<Album> {
+    return this.http.post<Album>(`${this.apiUrl}/albums`, album);
+  }
 }

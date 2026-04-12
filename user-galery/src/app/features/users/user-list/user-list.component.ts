@@ -26,6 +26,12 @@ export class UserListComponent implements OnInit {
 
   ngOnInit(): void {
     this.users$ = this.userService.getUsers();
+
+    // TODO: remove — temporary createAlbum smoke test
+    this.resourceService.createAlbum({ userId: 1, title: 'Test Album' }).subscribe({
+      next: album => console.log('createAlbum OK:', album),
+      error: err => console.error('createAlbum ERROR:', err),
+    });
   }
 
   openAlbums(user: User): void {
