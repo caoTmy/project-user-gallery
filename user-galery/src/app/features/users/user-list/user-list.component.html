@@ -26,11 +26,16 @@
 <p-dialog
   [visible]="dialogVisible()"
   (visibleChange)="dialogVisible.set($event)"
-  [header]="selectedUser() ? 'Albums of ' + selectedUser()!.name : ''"
   [modal]="true"
   [style]="{ width: '60rem' }"
   [draggable]="false"
 >
+ <ng-template pTemplate="header">
+    <span class="text-2xl text-center font-light tracking-wide text-gray-800">
+      Albums of {{ selectedUser()?.name }}
+    </span>
+  </ng-template>
+
   @if (dialogLoading()) {
     <p class="text-gray-400 animate-pulse">Loading...</p>
   } @else {
