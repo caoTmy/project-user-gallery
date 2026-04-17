@@ -42,26 +42,13 @@ Add **at least one** end-to-end test for your application using cypress[^5].
 
 Any pagination, sorting, filtering, and drag-and-drop are a plus.
 
-## Expectations
 
-- Document your coding process with Git[^3] and publish your result to the given Gitlab[^4] repository.   
-- We'll clone this repo run your code locally on our machines.
-- The result in Gitlab should be a git history of your development process (a single commit with the complete application is not acceptable.
-- We want to see multiple commits showing your progress), a README document on how to install and start your application, and a `package.json` with scripts to build and serve your application.
-- Any fancy styling of your HTML is not necessary. But it shall be usable from a UX perspective.
-- Simple is better than complicated. 
-- Consider your application a proof-of-concept, quicker development using tools to achieve the result is better than handcrafting every line but taking 5x as long. 
-- You can use whatever resources/libraries/open-source also (but not as a replacement) of the libraries previously mentioned. 
-- If you can use a CLI that writes 98% of your code, fine! 
+## Solution
 
-If you have any questions, do not hesitate to contact us[^7].
+The implementation can be found in [`user-galery/`](user-galery/README.md).
 
 ## Resources
 
 [^1]:  http://jsonplaceholder.typicode.com
 [^2]:  https://angular.io
-[^3]:  https://git-scm.com
-[^4]:  https://gitlab.com
 [^5]:  https://cypress.io/
-[^7]:  support@fyltura.de
-[^8]:  https://expertsieve.freshdesk.com

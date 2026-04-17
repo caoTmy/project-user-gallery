@@ -4,7 +4,10 @@
 <div>
   <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 p-10 gap-4">
     @for (user of users; track user.id) {
-    <li class="rounded-xl border border-gray-200 p-4 shadow-sm hover:shadow-md transition-shadow">
+    <li
+      class="rounded-xl border border-gray-200 p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+      (click)="openAlbums(user)"
+    >
       <p class="font-semibold text-gray-900">{{ user.name }}</p>
       <p class="text-sm text-gray-500">username: {{ user.username }}</p>
       <p class="mt-2 text-sm text-gray-600">
@@ -19,5 +22,58 @@
 } @else {
 <p class="text-gray-400 animate-pulse">Loading...</p>
 }
+
+<p-dialog
+  [visible]="dialogVisible()"
+  (visibleChange)="dialogVisible.set($event)"
+  [modal]="true"
+  [style]="{ width: '60rem' }"
+  [draggable]="false"
+>
+ <ng-template pTemplate="header">
+    <div class="flex items-center justify-between w-full">
+      <span class="text-2xl font-light tracking-wide text-gray-800">
+        Albums of {{ selectedUser()?.name }}
+      </span>
+      <app-create-album
+        [userId]="selectedUser()!.id"
+        (toggled)="newAlbumOpen.set(!newAlbumOpen())"
+        (albumCreated)="onAlbumCreated($event)"
+      />
+    </div>
+  </ng-template>
+
+  @if (dialogLoading()) {
+    <p class="text-gray-400 animate-pulse">Loading...</p>
+  } @else {
+    @if (newAlbumOpen()) {
+      <input
+        #newAlbumInput
+        type="text"
+        pInputText
+        class="w-full mb-4"
+        placeholder="Name your new Album"
+        (keyup.enter)="createAlbumCmp?.submit(newAlbumInput.value)"
+      />
+    }
+    <p-table [value]="albums()" [tableStyle]="{ 'min-width': '50rem' }">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Album ID</th>
+          <th>Album Title</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-album>
+        <tr
+          class="cursor-pointer hover:bg-gray-50"
+          (click)="navigateToAlbum(album.id)"
+        >
+          <td>{{ album.id }}</td>
+          <td>{{ album.title }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+</p-dialog>
 
 <app-footer />
